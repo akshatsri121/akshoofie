@@ -1,6 +1,8 @@
 ---
 import ExploreBrowser from '../../../components/ExploreBrowser';
 import PageIntro from '../../../components/PageIntro.astro';
+import ViolinCovers from '../../../components/ViolinCovers.astro';
+import MusicPlaylist from '../../../components/MusicPlaylist';
 import { categories } from '../../../data/site';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getInterests, toInterestItem } from '../../../lib/content';
@@ -13,6 +15,7 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
+const isMusic = category.slug === 'music';
 const entries = (await getInterests()).filter(
   ({ data }) => data.category === category.slug,
 );
@@ -20,7 +23,7 @@ const items = entries.map(toInterestItem);
 const descriptions: Record<string, string> = {
   anime:
     'Series, characters, scenes, and animated worlds that stayed on my mind.',
-  music: 'Albums, artists, playlists, and individual tracks on repeat.',
+  music: 'My violin covers and the songs in my Apple Music playlist.',
   games:
     'Games played, finished, abandoned, or still living rent-free in my head.',
   shows: 'Television, limited series, and episodic stories worth logging.',
@@ -31,17 +34,42 @@ const descriptions: Record<string, string> = {
 ---
 
 <BaseLayout title={category.label} description={descriptions[category.slug]}>
-  <PageIntro
-    eyebrow={`Archive sector / ${category.glyph}`}
-    title={category.label}
-    description={descriptions[category.slug]}
-    count={items.length}
-  />
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/explore">Archive</a><span>/</span><span>{category.label}</span>
-  </nav>
+  {
+    category.slug !== 'hobbies' ? (
+      <header class="page-intro page-intro--compact">
+        <h1>{category.label}</h1>
+      </header>
+    ) : (
+      <>
+        <PageIntro
+          eyebrow="Collection"
+          title={category.label}
+          description={descriptions[category.slug]}
+          count={items.length}
+        />
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/#collection">My collection</a>
+          <span>/</span>
+          <span>{category.label}</span>
+        </nav>
+      </>
+    )
+  }
   <section class="archive-section">
-    <ExploreBrowser items={items} fixedCategory={category.slug} client:load />
+    {
+      isMusic ? (
+        <>
+          <ViolinCovers />
+          <MusicPlaylist client:load />
+        </>
+      ) : (
+        <ExploreBrowser
+          items={items}
+          fixedCategory={category.slug}
+          client:load
+        />
+      )
+    }
   </section>
 </BaseLayout>
 
@@ -55,7 +83,7 @@ const descriptions: Record<string, string> = {
     text-transform: uppercase;
   }
   .breadcrumb a {
-    color: var(--mint);
+    color: var(--accent);
   }
   .archive-section {
     margin-bottom: 7rem;

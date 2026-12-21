@@ -1,11 +1,10 @@
 export const site = {
   name: 'Akshat Srivastava',
   shortName: 'akshoofie',
-  title: "Akshat's personal universe",
   description:
     'The personal website of Akshat Srivastava: music, stories, games, movement, experiments, and everything he is learning along the way.',
   intro:
-    "Hi, I'm Akshat. I like listening to music, watching stuff, playing games, going to the gym, and running.",
+    'I like playing the violin, listening to music, and getting lost in a good game or show. I also run and go to the gym.',
   email: '',
   socials: [
     {

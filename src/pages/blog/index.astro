@@ -1,6 +1,4 @@
 ---
-import EmptyState from '../../components/EmptyState.astro';
-import PageIntro from '../../components/PageIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { entrySlug, getBlogPosts } from '../../lib/content';
 
@@ -11,12 +9,9 @@ const posts = await getBlogPosts();
   title="Blog"
   description="Essays, reviews, learning notes, and thoughts from Akshat."
 >
-  <PageIntro
-    eyebrow="Text feed / transmissions"
-    title="Notes from my brain."
-    description="Long thoughts, short observations, reviews, build notes, and things I want future me to remember."
-    count={posts.length}
-  />
+  <header class="page-intro page-intro--compact">
+    <h1>Blog</h1>
+  </header>
   <section class="page-section blog-feed">
     {
       posts.length ? (
@@ -45,11 +40,7 @@ const posts = await getBlogPosts();
           </article>
         ))
       ) : (
-        <EmptyState
-          label="Text buffer / 0 bytes"
-          title="The cursor is blinking."
-          message="No posts have been transmitted yet. Future essays, reviews, and learning notes will collect here."
-        />
+        <p>No posts yet.</p>
       )
     }
   </section>
@@ -58,8 +49,6 @@ const posts = await getBlogPosts();
 <style>
   .blog-feed {
     display: grid;
-    margin-top: 3rem;
-    border-top: 1px solid var(--line);
   }
   .post-row {
     border-bottom: 1px solid var(--line);
@@ -73,7 +62,7 @@ const posts = await getBlogPosts();
     transition: background 150ms ease;
   }
   .post-row > a:hover {
-    background: rgb(115 251 211 / 5%);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
   }
   .post-index {
     color: var(--faint);
@@ -82,7 +71,7 @@ const posts = await getBlogPosts();
   .post-meta {
     display: flex;
     gap: 1rem;
-    color: var(--pink);
+    color: var(--accent);
     font-size: 0.62rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -101,7 +90,7 @@ const posts = await getBlogPosts();
   }
   .post-arrow {
     align-self: center;
-    color: var(--mint);
+    color: var(--accent);
     font-size: 1.4rem;
   }
   @media (max-width: 600px) {

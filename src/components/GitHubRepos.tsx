@@ -58,68 +58,17 @@ export default function GitHubRepos() {
     return () => controller.abort();
   }, []);
 
-  if (status === 'loading') {
-    return (
-      <div
-        className="repo-grid"
-        aria-busy="true"
-        aria-label="Loading GitHub repositories"
-      >
-        {[1, 2, 3, 4].map((item) => (
-          <div className="repo-card repo-card--loading" key={item}>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (status === 'error' || !repositories.length) {
-    return (
-      <div className="repo-error">
-        <p className="eyebrow">GitHub signal unavailable</p>
-        <h3>Repositories are still online.</h3>
-        <p>
-          GitHub did not answer this request. Visit the full profile to browse
-          every project.
-        </p>
-      </div>
-    );
-  }
-
+  if (status === 'loading') return <p>Loading projects…</p>;
+  if (status === 'error' || !repositories.length)
+    return <p>Visit my GitHub profile to see my projects.</p>;
   return (
-    <div className="repo-grid">
-      {repositories.map((repository, index) => (
-        <article className="repo-card" key={repository.name}>
-          <a href={repository.html_url} target="_blank" rel="noreferrer">
-            <div className="repo-topline">
-              <span>REPO_{String(index + 1).padStart(2, '0')}</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-            <h3>{repository.name.replaceAll('-', ' ')}</h3>
-            <p>
-              {repository.description ??
-                'Source files, experiments, and progress live here.'}
-            </p>
-            <div className="repo-meta">
-              <span>
-                <i aria-hidden="true"></i>
-                {repository.language ?? 'Various'}
-              </span>
-              <span>★ {repository.stargazers_count}</span>
-              <span>⑂ {repository.forks_count}</span>
-            </div>
-            <time dateTime={repository.updated_at}>
-              Updated{' '}
-              {new Date(repository.updated_at).toLocaleDateString('en-IN', {
-                month: 'short',
-                year: 'numeric',
-              })}
-            </time>
-          </a>
-        </article>
+    <div className="repo-list">
+      {repositories.map((repo) => (
+        <a key={repo.name} href={repo.html_url}>
+          <strong>{repo.name}</strong>
+          <span>{repo.description}</span>
+          <small>{repo.language}</small>
+        </a>
       ))}
     </div>
   );

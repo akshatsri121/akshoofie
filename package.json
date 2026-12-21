@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "sync:music": "node scripts/sync-music.mjs",
+    "prebuild": "npm run sync:music",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

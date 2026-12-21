@@ -1,3 +1,4 @@
+import SearchField from './SearchField';
 import { startTransition, useDeferredValue, useEffect, useState } from 'react';
 import { categories, categoryLabel } from '../data/site';
 import {
@@ -47,6 +48,9 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
     category,
   });
   const hasFilters = Boolean(query || (!fixedCategory && category));
+  const searchLabel = fixedCategory
+    ? `Search ${categoryLabel(fixedCategory).toLowerCase()}`
+    : 'Search the collection';
 
   const clearFilters = () => {
     startTransition(() => {
@@ -58,16 +62,7 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
   return (
     <div className="explorer">
       <div className="explorer-toolbar">
-        <label className="search-field">
-          <span>QUERY://</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search the archive..."
-          />
-          <kbd>CMD</kbd>
-        </label>
+        <SearchField searchLabel={searchLabel} query={query} setQuery={setQuery} />
 
         {!fixedCategory && (
           <div className="filter-grid">
@@ -91,17 +86,13 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
         )}
       </div>
 
-      <div className="result-line" aria-live="polite">
-        <span>
-          <i aria-hidden="true"></i>
-          {results.length.toString().padStart(2, '0')} records located
-        </span>
-        {hasFilters && (
+      {hasFilters && (
+        <div className="result-line">
           <button type="button" onClick={clearFilters}>
-            CLEAR_FILTERS [X]
+            Clear filters
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {results.length ? (
         <div className="interest-grid">
@@ -119,6 +110,19 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
               </div>
               <div className="interest-card-body">
                 <h2>{item.title}</h2>
+                {item.slug === 'games-split-fiction' && (
+                  <small className="interest-card-note">with my roomie :)</small>
+                )}
+                {(item.slug === 'games-portal' ||
+                  item.slug === 'games-portal-2') && (
+                  <small className="interest-card-note">Ty Toejeee</small>
+                )}
+                {item.slug === 'games-undertale' && (
+                  <small className="interest-card-note">Ty Lox</small>
+                )}
+                {item.slug === 'anime-vinland-saga' && (
+                  <small className="interest-card-note">With Manga</small>
+                )}
               </div>
             </article>
           ))}

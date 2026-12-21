@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="99" fill="#101010" stroke="#55534f"/>
+<g fill="none" stroke="#353432" stroke-width="2">
+<circle cx="100" cy="100" r="40"/>
+<circle cx="100" cy="100" r="44"/>
+<circle cx="100" cy="100" r="48"/>
+<circle cx="100" cy="100" r="52"/>
+<circle cx="100" cy="100" r="56"/>
+<circle cx="100" cy="100" r="60"/>
+<circle cx="100" cy="100" r="64"/>
+<circle cx="100" cy="100" r="68"/>
+<circle cx="100" cy="100" r="72"/>
+<circle cx="100" cy="100" r="76"/>
+<circle cx="100" cy="100" r="80"/>
+<circle cx="100" cy="100" r="84"/>
+<circle cx="100" cy="100" r="88"/>
+<circle cx="100" cy="100" r="92"/>
+</g>
+<path fill="#fff" opacity=".08" d="M100 100 25 38Q42 17 72 7L128 193Q158 183 175 162Z"/>
+<circle cx="100" cy="100" r="36" fill="#3eccfd"/>
+<path fill="#c5f0ff" d="M64 100a36 36 0 0 1 72 0Z"/>
+<circle cx="100" cy="100" r="5" fill="#141a20"/>
+</svg>

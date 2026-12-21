@@ -1,6 +1,6 @@
 ---
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   count?: number;
@@ -11,14 +11,14 @@ const { eyebrow, title, description, count } = Astro.props;
 
 <header class="page-intro">
   <div>
-    <p class="eyebrow">{eyebrow}</p>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
   </div>
   <div class="page-intro-copy">
     {
       typeof count === 'number' && (
         <span class="count-chip">
-          {count.toString().padStart(2, '0')} FILES
+          {count} {count === 1 ? 'entry' : 'entries'}
         </span>
       )
     }

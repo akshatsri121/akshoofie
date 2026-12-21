@@ -1,0 +1,70 @@
+.playlist {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.playlist header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.playlist h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font:
+    400 clamp(2rem, 4vw, 2.8rem)/1.04 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.playlist h2 img {
+  width: clamp(4rem, 7vw, 6rem);
+  height: auto;
+  border-radius: 4px;
+  flex: none;
+}
+.playlist header a {
+  color: var(--accent);
+  text-underline-offset: 0.3em;
+}
+.playlist p {
+  margin: 1rem 0;
+  color: var(--muted);
+}
+.playlist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.recordings,
+.playlist ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 44%), 1fr));
+  gap: 1.75rem 1rem;
+}
+.playlist li a {
+  display: block;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.playlist li img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--panel);
+  border-radius: 3px;
+  margin-bottom: 0.75rem;
+}
+.playlist li a:hover strong {
+  color: var(--accent);
+}
+.playlist li span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

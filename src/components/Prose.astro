@@ -6,7 +6,7 @@
   .prose {
     max-width: 760px;
     margin: clamp(3rem, 7vw, 6rem) auto 8rem;
-    color: #c9dbd6;
+    color: #c9d9e5;
     font-family: var(--mono);
     font-size: clamp(0.96rem, 1.5vw, 1.06rem);
     line-height: 1.85;
@@ -31,7 +31,7 @@
   }
 
   .prose :global(a) {
-    color: var(--mint);
+    color: var(--accent);
   }
   .prose :global(strong) {
     color: var(--ink);
@@ -41,8 +41,8 @@
     margin: 2.5rem 0;
     padding: 1.2rem 1.5rem;
     color: var(--ink);
-    border-left: 3px solid var(--pink);
-    background: rgb(255 79 184 / 6%);
+    border-left: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
 
   .prose :global(blockquote p:last-child) {
@@ -51,7 +51,7 @@
 
   .prose :global(code) {
     padding: 0.15em 0.35em;
-    color: var(--mint);
+    color: var(--accent);
     background: var(--panel-raised);
     font-size: 0.9em;
   }
