@@ -13,7 +13,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </header>
 
   <section class="page-section about-grid">
-    <a class="about-portrait" href="https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/rsv10pt5/105">
+    <a
+      class="about-portrait"
+      href="https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/rsv10pt5/105"
+    >
       <img
         src="/images/oshawott-white-flare-105.png"
         width="733"
@@ -24,11 +27,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="about-copy">
       <p>{site.intro}</p>
       <p>
-        I’m learning sound design and PCB design. I use this space to share
-        what I learn along the way.
+        I’m learning sound design and PCB design. I use this space to share what
+        I learn along the way.
       </p>
       <p>
-        You can listen to my <a href="/explore/music/#violin-covers">violin covers</a>{' '}
+        You can listen to my <a href="/explore/music/#violin-covers"
+          >violin covers</a
+        >{' '}
         in the music section.
       </p>
     </div>
@@ -51,7 +56,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               target="_blank"
               rel="me noreferrer"
             >
-              <span class="social-corner" aria-hidden="true">↗</span>
+              <span class="social-corner" aria-hidden="true">
+                ↗
+              </span>
               <SocialIcon platform={social.label} />
               <strong>{social.label}</strong>
               <small>{social.handle}</small>
@@ -93,6 +100,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <script>
+  const card = document.querySelector<HTMLElement>('.about-portrait')!;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  function tilt(event: PointerEvent) {
+    if (!motion.matches) return;
+    const box = card.getBoundingClientRect();
+    const fraction = (value: number) => Math.max(0, Math.min(1, value));
+    const x = fraction((event.clientX - box.left) / box.width);
+    const y = fraction((event.clientY - box.top) / box.height);
+    card.style.setProperty('--light-x', x * 100 + '%');
+    card.style.setProperty('--light-y', y * 100 + '%');
+    card.style.setProperty('--pitch', (0.5 - y) * 12 + 'deg');
+    card.style.setProperty('--yaw', (x - 0.5) * 14 + 'deg');
+    card.classList.add('tilted');
+  }
+  function rest() {
+    card.classList.remove('tilted');
+  }
+  card.addEventListener('pointerdown', tilt);
+  card.addEventListener('pointermove', tilt);
+  card.addEventListener('pointerleave', rest);
+  card.addEventListener('pointercancel', rest);
+  card.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'touch') rest();
+  });
+  motion.addEventListener('change', rest);
+
   document
     .querySelectorAll<HTMLButtonElement>('[data-copy]')
     .forEach((button) => {
@@ -124,8 +157,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   .about-portrait {
     display: block;
-    transform: rotate(-1.5deg);
+    position: relative;
     filter: drop-shadow(0 6px 10px #0005);
+    transform: perspective(950px) rotateX(0deg) rotateY(0deg) rotateZ(-1.5deg);
+    transition: transform 380ms cubic-bezier(0.2, 0.75, 0.3, 1);
+    --light-x: 30%;
+    --light-y: 20%;
+  }
+  .about-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 5% / 3.6%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 260ms ease;
+    background:
+      radial-gradient(
+        ellipse at var(--light-x) var(--light-y),
+        #ffffff6b,
+        transparent 48%
+      ),
+      linear-gradient(
+          118deg,
+          transparent 28%,
+          #62dfff52 43%,
+          #cfadff50 49%,
+          #ffda8552 55%,
+          #8bffe34a 61%,
+          transparent 73%
+        )
+        var(--light-x) var(--light-y) / 215% 215%;
+    mix-blend-mode: screen;
+    box-shadow:
+      inset 0 0 0 1px #b5ebffac,
+      0 0 14px #3eccfd42;
+  }
+  .about-portrait.tilted {
+    transform: perspective(950px) rotateX(var(--pitch)) rotateY(var(--yaw))
+      rotateZ(-1.5deg);
+    transition-duration: 115ms;
+  }
+  .about-portrait:is(.tilted, :focus-visible)::after {
+    opacity: 0.82;
   }
   .about-portrait img {
     width: 100%;
@@ -183,7 +257,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--ink);
     border: 1px solid var(--line);
     background:
-      linear-gradient(145deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 48%),
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--accent) 6%, transparent),
+        transparent 48%
+      ),
       var(--panel);
     flex-direction: column;
     align-items: flex-start;
@@ -204,13 +282,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--accent);
     font-size: 1.15rem;
     line-height: 1;
+    transition: transform 180ms ease-out;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a.social-card:is(:hover, :focus-visible, :active) .social-corner {
+      transform: translate(3px, -3px);
+    }
   }
   .social-card > :global(svg) {
     width: 2.35rem;
     height: 2.35rem;
     margin-bottom: 2.2rem;
     color: var(--accent);
-    filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent) 35%, transparent));
+    filter: drop-shadow(
+      0 0 9px color-mix(in srgb, var(--accent) 35%, transparent)
+    );
   }
   .social-card strong {
     font-family: var(--display);

@@ -37,6 +37,7 @@
     margin: 1.25rem 0;
   }
   .oshawott {
+    position: relative;
     flex: none;
     width: clamp(190px, 24vw, 360px);
     height: auto;
@@ -81,7 +82,8 @@
     object-fit: cover;
     border-radius: 3px;
     box-shadow: 3px 0 8px #0006;
-    transition: transform 0.2s;
+    transform-origin: 50% 85%;
+    transition: transform 300ms cubic-bezier(0.2, 0.75, 0.25, 1);
   }
   .covers img:first-child {
     z-index: 2;
@@ -95,8 +97,18 @@
     left: 38%;
     scale: 0.88;
   }
-  a:hover .covers img:first-child {
-    transform: translateY(-5px);
+  @media (prefers-reduced-motion: no-preference) {
+    .shelves a:is(:hover, :focus-visible, :active) .covers {
+      img:first-child {
+        transform: translate(-3%, -2%) rotate(-6deg);
+      }
+      img:nth-child(2) {
+        transform: translateY(-5%);
+      }
+      img:nth-child(3) {
+        transform: translate(3%, -2%) rotate(6deg);
+      }
+    }
   }
   @media (max-width: 700px) {
     .shelves {

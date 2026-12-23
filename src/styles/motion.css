@@ -1,0 +1,71 @@
+/* Keep each page's native navigation, scroll position and script lifecycle. */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    view-transition-name: masthead;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 210ms;
+  }
+  ::view-transition-old(root) {
+    animation: depart 135ms ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive 215ms ease-out both;
+  }
+  @supports not (view-transition-name: masthead) {
+    main {
+      animation: arrive 200ms ease-out;
+    }
+  }
+}
+@keyframes depart {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+.site-header nav {
+  position: relative;
+}
+.site-header nav::after {
+  content: '';
+  position: absolute;
+  bottom: -0.25rem;
+  left: 0;
+  height: 2px;
+  width: var(--line-width, 0);
+  background: var(--accent);
+  transform: translateX(var(--line-x, 0));
+  transition:
+    transform 215ms ease-out,
+    width 180ms ease-out;
+  pointer-events: none;
+}
+.site-header a {
+  transition: color 160ms ease;
+}
+.site-footer a span {
+  display: inline-block;
+  transition: transform 180ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer a:is(:hover, :focus-visible, :active) span {
+    transform: translateY(-3px);
+  }
+}

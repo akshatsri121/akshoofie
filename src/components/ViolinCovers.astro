@@ -15,18 +15,29 @@ import { site } from '../data/site';
             <p>{site.name} · Violin</p>
           </div>
           <audio controls preload="metadata" src={src} aria-label={title} />
-          <button hidden type="button" aria-label={`Play ${title}`}>
-            <svg
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path class="play" d="M6 3v18l15-9Z" />
-              <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z" />
-            </svg>
-          </button>
+          <div class="transport">
+            <button hidden type="button" aria-label={`Play ${title}`}>
+              <svg
+                viewBox="0 0 24 24"
+                width="28"
+                height="28"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path class="play" d="M6 3v18l15-9Z" />
+                <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+              </svg>
+            </button>
+            <span class="equalizer" aria-hidden="true">
+              <>
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+              </>
+            </span>
+          </div>
           <div class="controls" hidden>
             <div
               class="wave"
@@ -57,8 +68,62 @@ import { site } from '../data/site';
   const clock = (s: number) =>
     Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
+  // Sample five bands of the local recording. Keep native playback if the
+  // browser doesn't offer Web Audio or the listener prefers reduced motion.
+  function setupMeter(player: HTMLElement, audio: HTMLAudioElement) {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const bars = player.querySelectorAll<HTMLElement>('.equalizer i');
+    let analyser: AnalyserNode | undefined;
+    let context: AudioContext | undefined;
+    let frame = 0;
+    const bins = new Uint8Array(256);
+    const bands = [1, 4, 8, 16, 32, 64];
+    function draw() {
+      if (!analyser || audio.paused || document.hidden || !motion.matches)
+        return;
+      analyser.getByteFrequencyData(bins);
+      let peak = 0;
+      bars.forEach((bar, index) => {
+        let level = 0;
+        for (let i = bands[index]; i < bands[index + 1]; i++)
+          level = Math.max(level, bins[i] / 255);
+        peak = Math.max(peak, level);
+        bar.style.transform = `scaleY(${0.14 + level * 0.86})`;
+      });
+      player.style.setProperty('--pulse', String(1 + peak * 0.016));
+      frame = requestAnimationFrame(draw);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      player.style.removeProperty('--pulse');
+      draw();
+    }
+    audio.addEventListener('playing', sync);
+    audio.addEventListener('pause', sync);
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      if (!window.AudioContext || (!context && !motion.matches)) return;
+      try {
+        if (!context) {
+          context = new AudioContext();
+          analyser = context.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.65;
+          const source = context.createMediaElementSource(audio);
+          source.connect(context.destination);
+          source.connect(analyser);
+        }
+        if (context.state === 'suspended') void context.resume();
+      } catch {
+        analyser = undefined;
+      }
+    };
+  }
+
   for (const player of document.querySelectorAll<HTMLElement>('.recording')) {
     const audio = player.querySelector('audio')!;
+    const enableMeter = setupMeter(player, audio);
     const controls = player.querySelector<HTMLElement>('.controls')!;
     const button = player.querySelector('button')!;
     const seek = player.querySelector('input')!;
@@ -94,8 +159,10 @@ import { site } from '../data/site';
       audio.controls = true;
     };
     button.addEventListener('click', () => {
-      if (audio.paused) audio.play().catch(fallback);
-      else audio.pause();
+      if (audio.paused) {
+        enableMeter();
+        audio.play().catch(fallback);
+      } else audio.pause();
     });
     seek.addEventListener('input', () => {
       audio.currentTime = seek.valueAsNumber;
@@ -140,6 +207,8 @@ import { site } from '../data/site';
     object-fit: contain;
     border-radius: 3px;
     background: var(--panel);
+    transition: transform 140ms ease-out;
+    transform: scale(var(--pulse, 1));
   }
   .credit {
     grid-column: 2;
@@ -158,9 +227,45 @@ import { site } from '../data/site';
     margin: 0;
     line-height: 1.4;
   }
-  button:not([hidden]) {
+  .transport {
     grid-column: 2;
     align-self: start;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .transport:has(button[hidden]) {
+    display: none;
+  }
+  .equalizer {
+    display: flex;
+    gap: 3px;
+    height: 1.25rem;
+    opacity: 0;
+    transition: opacity 160ms;
+  }
+  .equalizer i {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleY(0.45);
+    transition: transform 65ms linear;
+  }
+  .equalizer i:nth-child(even) {
+    transform: scaleY(0.8);
+  }
+  .playing .equalizer {
+    opacity: 1;
+  }
+  .playing .wave::before {
+    filter: brightness(1.18);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .artwork {
+      transform: none;
+    }
+  }
+  button:not([hidden]) {
     display: grid;
     place-items: center;
     width: 3.5rem;

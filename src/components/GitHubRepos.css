@@ -11,8 +11,18 @@
 .repo-list small {
   color: var(--muted);
 }
-.repo-list a:hover strong {
+.repo-list strong {
+  justify-self: start;
+  align-self: start;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px
+    no-repeat;
+  transition:
+    color 160ms ease,
+    background-size 220ms ease;
+}
+.repo-list a:is(:hover, :focus-visible, :active) strong {
   color: var(--accent);
+  background-size: 100% 1px;
 }
 @media (max-width: 650px) {
   .repo-list a {

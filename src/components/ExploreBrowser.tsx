@@ -1,10 +1,8 @@
-import SearchField from './SearchField';
+import SearchField, { NoResults } from './SearchField';
+import { useResultMotion } from '../lib/useResultMotion';
 import { startTransition, useDeferredValue, useEffect, useState } from 'react';
 import { categories, categoryLabel } from '../data/site';
-import {
-  filterInterests,
-  type InterestItem,
-} from '../lib/interests';
+import { filterInterests, type InterestItem } from '../lib/interests';
 import './ExploreBrowser.css';
 
 type Props = {
@@ -17,6 +15,7 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
   const [category, setCategory] = useState(fixedCategory);
   const [ready, setReady] = useState(false);
   const deferredQuery = useDeferredValue(query);
+  const grid = useResultMotion<HTMLDivElement>(category + ':' + deferredQuery);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -62,7 +61,11 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
   return (
     <div className="explorer">
       <div className="explorer-toolbar">
-        <SearchField searchLabel={searchLabel} query={query} setQuery={setQuery} />
+        <SearchField
+          searchLabel={searchLabel}
+          query={query}
+          setQuery={setQuery}
+        />
 
         {!fixedCategory && (
           <div className="filter-grid">
@@ -95,7 +98,7 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
       )}
 
       {results.length ? (
-        <div className="interest-grid">
+        <div className="interest-grid" ref={grid}>
           {results.map((item, index) => (
             <article className="interest-card" key={item.slug}>
               <div className="interest-cover">
@@ -111,7 +114,9 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
               <div className="interest-card-body">
                 <h2>{item.title}</h2>
                 {item.slug === 'games-split-fiction' && (
-                  <small className="interest-card-note">with my roomie :)</small>
+                  <small className="interest-card-note">
+                    with my roomie :)
+                  </small>
                 )}
                 {(item.slug === 'games-portal' ||
                   item.slug === 'games-portal-2') && (
@@ -128,31 +133,7 @@ export default function ExploreBrowser({ items, fixedCategory = '' }: Props) {
           ))}
         </div>
       ) : (
-        <div className="explorer-empty">
-          <div className="empty-orbit" aria-hidden="true">
-            <span></span>
-          </div>
-          <p className="eyebrow">Signal incoming</p>
-          <h2>
-            {hasFilters
-              ? 'No matching frequency.'
-              : 'The archive is warming up.'}
-          </h2>
-          <p>
-            {hasFilters
-              ? 'Try removing a filter or searching for something broader.'
-              : 'Akshat has not logged anything here yet. The interface is ready for the first transmission.'}
-          </p>
-          {hasFilters && (
-            <button
-              type="button"
-              className="filter-reset"
-              onClick={clearFilters}
-            >
-              Reset console
-            </button>
-          )}
-        </div>
+        <NoResults />
       )}
     </div>
   );

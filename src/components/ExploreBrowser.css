@@ -43,8 +43,7 @@
   text-transform: uppercase;
 }
 
-.result-line button,
-.filter-reset {
+.result-line button {
   padding: 0;
   color: var(--accent);
   border: 0;
@@ -163,82 +162,6 @@
   text-align: center;
 }
 
-.explorer-empty {
-  display: grid;
-  min-height: 28rem;
-  padding: 4rem 1rem;
-  place-items: center;
-  border: 1px dashed var(--line-bright);
-  background: radial-gradient(
-    circle at center,
-    color-mix(in srgb, var(--accent) 7%, transparent),
-    transparent 20rem
-  );
-  text-align: center;
-}
-
-.explorer-empty > * {
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.explorer-empty h2 {
-  max-width: 14ch;
-  margin-bottom: 0.8rem;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-}
-
-.explorer-empty > p:last-of-type {
-  max-width: 58ch;
-  color: var(--muted);
-}
-
-.empty-orbit {
-  position: relative;
-  width: 6rem;
-  height: 6rem;
-  margin-bottom: 1.8rem;
-  border: 1px solid var(--line-bright);
-  border-radius: 50%;
-}
-
-.empty-orbit::before,
-.empty-orbit::after {
-  position: absolute;
-  inset: 18%;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  content: '';
-}
-
-.empty-orbit::after {
-  inset: 47%;
-  border: 0;
-  background: var(--accent);
-  box-shadow: 0 0 14px var(--accent);
-}
-
-.empty-orbit span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-  animation: orbit 4s linear infinite;
-}
-
-@keyframes orbit {
-  from {
-    transform: rotate(0deg) translateX(3rem) rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg) translateX(3rem) rotate(-360deg);
-  }
-}
-
 @media (max-width: 1000px) {
   .interest-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -259,13 +182,5 @@
   .filter-grid,
   .interest-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .empty-orbit span {
-    animation: none;
-    transform: translateX(3rem);
   }
 }

@@ -6,6 +6,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../data/site';
 import oshawott from '../assets/oshawott.png';
 import '../styles/global.css';
+import '../styles/motion.css';
 
 type Props = {
   title?: string;
@@ -34,7 +35,12 @@ const imageURL = new URL(image, Astro.site);
     <meta name="theme-color" content="#141a20" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/oshawott-face.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="/oshawott-face.svg"
+    />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -62,5 +68,8 @@ const imageURL = new URL(image, Astro.site);
       </main>
       <SiteFooter />
     </div>
+    <script>
+      import '../lib/siteMotion';
+    </script>
   </body>
 </html>

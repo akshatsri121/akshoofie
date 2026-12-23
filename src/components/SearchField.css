@@ -32,3 +32,10 @@
   color: var(--muted);
   opacity: 1;
 }
+
+.search-empty {
+  padding-block: 1.5rem;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}

@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import { usePlaylist } from '../lib/usePlaylist';
-import SearchField from './SearchField';
+import { useResultMotion } from '../lib/useResultMotion';
+import SearchField, { NoResults } from './SearchField';
 import './MusicPlaylist.css';
 
 export default function MusicPlaylist() {
   const playlist = usePlaylist();
   const [query, setQuery] = useState('');
   const search = query.trim().toLowerCase();
-  const tracks = playlist.tracks.filter(({ title, artist }) =>
-    `${title} ${artist}`.toLowerCase().includes(search),
-  );
+  const grid = useResultMotion<HTMLUListElement>(search);
+  const tracks = playlist.tracks
+    .map((track, index) => ({ ...track, index }))
+    .filter(({ title, artist }) =>
+      `${title} ${artist}`.toLowerCase().includes(search),
+    );
 
   return (
     <section className="playlist" aria-labelledby="playlist-title">
@@ -27,12 +31,16 @@ export default function MusicPlaylist() {
         query={query}
         setQuery={setQuery}
       />
-      <p role="status">
-        {search ? `${tracks.length} of ` : ''}
-        {playlist.tracks.length} songs
-      </p>
-      <ul>
-        {tracks.map(({ title, artist, cover, link }, index) => (
+      {search && !tracks.length ? (
+        <NoResults />
+      ) : (
+        <p role="status">
+          {search ? `${tracks.length} of ` : ''}
+          {playlist.tracks.length} songs
+        </p>
+      )}
+      <ul ref={grid}>
+        {tracks.map(({ title, artist, cover, link, index }) => (
           <li key={link + index}>
             <a href={link} target="_blank" rel="noreferrer">
               <img

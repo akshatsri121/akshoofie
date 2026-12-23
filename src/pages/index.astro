@@ -1,7 +1,6 @@
 ---
 import '../styles/home.css';
-import { Image } from 'astro:assets';
-import oshawott from '../assets/oshawott-transparent.png';
+import Oshawott from '../components/Oshawott.astro';
 import GitHubRepos from '../components/GitHubRepos';
 import { categories } from '../data/site';
 import MusicShelf from '../components/MusicShelf';
@@ -33,14 +32,7 @@ const shelves = categories
         </p>
         <a href="/about">More about me</a>
       </div>
-      <Image
-        class="oshawott"
-        src={oshawott}
-        width={720}
-        quality={92}
-        loading="eager"
-        alt="My drawing of Oshawott taking a bite of a chocolate doughnut"
-      />
+      <Oshawott />
     </section>
     <section>
       <header>

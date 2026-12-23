@@ -32,3 +32,11 @@ export default function SearchField({ searchLabel, query, setQuery }: Props) {
     </label>
   );
 }
+
+export function NoResults() {
+  return (
+    <p className="search-empty" role="status">
+      Oops, maybe Akshat hasn’t discovered this yet.
+    </p>
+  );
+}

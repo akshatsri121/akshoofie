@@ -58,6 +58,12 @@
   background: var(--panel);
   border-radius: 3px;
   margin-bottom: 0.75rem;
+  transition: transform 210ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .playlist li a:is(:hover, :focus-visible, :active) img {
+    transform: translateY(-4px);
+  }
 }
 .playlist li a:hover strong {
   color: var(--accent);
