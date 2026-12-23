@@ -14,7 +14,30 @@ const isActive = (href: string) =>
 
 <header class="site-header">
   <a class="wordmark" href="/">akshoofie</a>
-  <nav aria-label="Primary navigation">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Menu"
+    aria-controls="primary-navigation"
+    aria-expanded="false"
+    hidden
+  >
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M3 5.5h18"></path>
+      <path d="M3 12h18"></path>
+      <path d="M3 18.5h18"></path>
+    </svg>
+  </button>
+  <nav id="primary-navigation" aria-label="Primary navigation">
     {
       links.map((link) => (
         <a
@@ -27,3 +50,89 @@ const isActive = (href: string) =>
     }
   </nav>
 </header>
+
+<style>
+  .menu-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+  }
+  .menu-toggle path {
+    transform-origin: 12px 12px;
+    transition:
+      transform 180ms ease,
+      opacity 130ms ease;
+  }
+  .menu-toggle[aria-expanded='true'] {
+    color: var(--accent);
+  }
+  .menu-toggle[aria-expanded='true'] path:first-child {
+    transform: rotate(45deg) translateY(6.5px);
+  }
+  .menu-toggle[aria-expanded='true'] path:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded='true'] path:last-child {
+    transform: rotate(-45deg) translateY(-6.5px);
+  }
+  /* Keep the inline links available until the disclosure is ready. */
+  .menu-toggle:not([hidden])[aria-expanded='false'] + nav {
+    display: none;
+  }
+  .menu-toggle[aria-expanded='true'] + nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    gap: 0;
+    width: min(100%, 15rem);
+    padding: 0.35rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 30%);
+    font-size: 1rem;
+    animation: reveal 160ms ease-out;
+  }
+  .menu-toggle[aria-expanded='true'] + nav::after {
+    display: none;
+  }
+  .menu-toggle[aria-expanded='true'] + nav a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 0.85rem;
+    border-radius: 0.45rem;
+    outline-offset: -2px;
+  }
+  .menu-toggle[aria-expanded='true']
+    + nav
+    a:is([aria-current], :hover, :focus-visible) {
+    background: var(--panel-raised);
+    color: var(--accent);
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  @media (max-width: 700px) {
+    .site-header {
+      position: relative;
+      z-index: 5;
+      padding-block: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: 1.2rem;
+    }
+  }
+</style>

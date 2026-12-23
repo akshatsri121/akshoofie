@@ -64,7 +64,12 @@ export default function GitHubRepos() {
   return (
     <div className="repo-list">
       {repositories.map((repo) => (
-        <a key={repo.name} href={repo.html_url}>
+        <a
+          key={repo.name}
+          href={repo.html_url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <strong>{repo.name}</strong>
           <span>{repo.description}</span>
           <small>{repo.language}</small>

@@ -40,7 +40,32 @@ const posts = await getBlogPosts();
           </article>
         ))
       ) : (
-        <p>No posts yet.</p>
+        <div class="empty-blog">
+          <div class="notebook" aria-hidden="true">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="5" y="3" width="15" height="18" rx="2.5" />
+              <path d="M3 7h4M3 12h4M3 17h4M11 8h5M11 12h3" />
+            </svg>
+          </div>
+          <h2>No posts yet</h2>
+          <p>
+            For now, you can see what I’ve been playing, watching, and listening
+            to.
+          </p>
+          <a href="/#collection">
+            Browse my collection
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       )
     }
   </section>
@@ -49,6 +74,59 @@ const posts = await getBlogPosts();
 <style>
   .blog-feed {
     display: grid;
+  }
+  .empty-blog {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(3rem, 7vw, 6rem) 1.25rem;
+    border: 1px dashed var(--line);
+    border-radius: 0.85rem;
+  }
+  .notebook {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    background: var(--panel);
+    border-radius: 0.8rem;
+    color: var(--accent);
+  }
+  .empty-blog h2 {
+    margin: 0;
+    font:
+      400 clamp(1.6rem, 2.5vw, 2rem)/1.2 Georgia,
+      serif;
+    letter-spacing: -0.03em;
+  }
+  .empty-blog p {
+    max-width: 45ch;
+    margin: 0.55rem 0 1.4rem;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  .empty-blog a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--panel);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 160ms ease;
+  }
+  .empty-blog a span {
+    color: var(--accent);
+    font-size: 1.15rem;
+  }
+  .empty-blog a:is(:hover, :focus-visible) {
+    border-color: var(--accent);
   }
   .post-row {
     border-bottom: 1px solid var(--line);
