@@ -26,6 +26,28 @@ const defaults = {
 };
 
 describe('filterInterests', () => {
+  it('sorts games by title without reordering the full collection', () => {
+    const titles = [
+      'Portal 2',
+      '100 Capitalist Cats',
+      'Portal',
+      'PREY',
+      '100 Asian Cats',
+    ];
+    const games = titles.map((title) => ({ ...items[1], title }));
+    const results = filterInterests(games, { category: 'games', query: '' });
+    expect(results.map((item) => item.title)).toEqual([
+      '100 Asian Cats',
+      '100 Capitalist Cats',
+      'Portal',
+      'Portal 2',
+      'PREY',
+    ]);
+    expect(filterInterests(games, defaults).map((item) => item.title)).toEqual(
+      titles,
+    );
+  });
+
   it('searches titles and summaries', () => {
     expect(filterInterests(items, { ...defaults, query: 'synth' })).toEqual([
       items[0],

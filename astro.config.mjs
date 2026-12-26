@@ -12,6 +12,11 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'https://akshoofie.vercel.app',
   integrations: [react(), sitemap()],
   vite: {
+    // Keep production builds from replacing the running dev server's React runtime.
+    cacheDir:
+      process.env.NODE_ENV === 'production'
+        ? 'node_modules/.vite-build'
+        : 'node_modules/.vite-dev',
     plugins: [
       {
         name: 'local-playlist',
