@@ -13,7 +13,8 @@ export type InterestFilters = {
   category: string;
 };
 
-const gameTitles = new Intl.Collator('en', {
+const alphabeticalCategories = new Set(['anime', 'games', 'shows', 'movies']);
+const titleOrder = new Intl.Collator('en', {
   sensitivity: 'base',
   numeric: true,
 });
@@ -33,8 +34,8 @@ export function filterInterests(
     );
   });
 
-  if (filters.category === 'games') {
-    results.sort((a, b) => gameTitles.compare(a.title, b.title));
+  if (alphabeticalCategories.has(filters.category)) {
+    results.sort((a, b) => titleOrder.compare(a.title, b.title));
   }
   return results;
 }
