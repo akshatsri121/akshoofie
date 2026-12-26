@@ -4,6 +4,7 @@ import Oshawott from '../components/Oshawott.astro';
 import GitHubRepos from '../components/GitHubRepos';
 import { categories } from '../data/site';
 import MusicShelf from '../components/MusicShelf';
+import CoverStack from '../components/CoverStack';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { entrySlug, getBlogPosts, getInterests } from '../lib/content';
 
@@ -16,7 +17,7 @@ const shelves = categories
     return {
       ...category,
       count: items.length,
-      covers: items.filter((e) => e.data.cover).slice(0, 3),
+      covers: items.flatMap(({ data }) => (data.cover ? [data.cover] : [])),
     };
   });
 ---
@@ -58,11 +59,11 @@ const shelves = categories
               <MusicShelf client:load />
             ) : (
               <a href={`/explore/${shelf.slug}`}>
-                <div class="covers" aria-hidden="true">
-                  {shelf.covers.map(({ data }) => (
-                    <img src={data.cover} alt="" />
-                  ))}
-                </div>
+                <CoverStack
+                  category={shelf.slug}
+                  covers={shelf.covers}
+                  client:load
+                />
                 {shelf.label} {shelf.count > 0 && <small>{shelf.count}</small>}
               </a>
             ),

@@ -13,7 +13,6 @@ export type InterestFilters = {
   category: string;
 };
 
-const alphabeticalCategories = new Set(['anime', 'games', 'shows', 'movies']);
 const titleOrder = new Intl.Collator('en', {
   sensitivity: 'base',
   numeric: true,
@@ -34,7 +33,7 @@ export function filterInterests(
     );
   });
 
-  if (alphabeticalCategories.has(filters.category)) {
+  if (filters.category && filters.category !== 'music') {
     results.sort((a, b) => titleOrder.compare(a.title, b.title));
   }
   return results;

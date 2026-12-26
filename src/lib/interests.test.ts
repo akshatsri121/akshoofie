@@ -26,7 +26,7 @@ const defaults = {
 };
 
 describe('filterInterests', () => {
-  it.each(['anime', 'games', 'shows', 'movies'])(
+  it.each(['anime', 'games', 'shows', 'movies', 'hobbies'])(
     'sorts %s by title without reordering the full collection',
     (category) => {
       const titles = [
